@@ -245,6 +245,11 @@ textarea.form-control {
     color: #166534;
 }
 
+.alert-danger {
+    background: #fee2e2;
+    color: var(--danger);
+}
+
 .empty-state {
     padding: 40px;
     text-align: center;
@@ -294,4 +299,61 @@ textarea.form-control {
     .actions {
         flex-wrap: wrap;
     }
+}
+
+/* Modal: JS adds / removes the "open" class */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    padding: 16px;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.modal.open {
+    display: flex;
+}
+
+.modal-content {
+    width: 100%;
+    max-width: 500px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: white;
+    border-radius: 10px;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 24px;
+    border-bottom: 1px solid var(--border);
+}
+
+.modal-header h2 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.modal-close {
+    border: 0;
+    background: none;
+    font-size: 26px;
+    line-height: 1;
+    color: var(--muted);
+    cursor: pointer;
+}
+
+.modal-body {
+    padding: 24px;
+}
+
+/* Search */
+.search-input {
+    max-width: 350px;
+    margin-bottom: 20px;
 }
