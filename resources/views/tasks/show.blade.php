@@ -3,10 +3,12 @@
     <x-page-header
         title="Task Details"
         description="View information about this task">
+        @can('manage-task', $task)
         <a href="{{ route('tasks.edit', $task) }}"
             class="btn btn-primary">
             Edit Task
         </a>
+        @endcan
     </x-page-header>
 
     <div class="card">

@@ -245,6 +245,11 @@ textarea.form-control {
     color: #166534;
 }
 
+.alert-danger {
+    background: #fee2e2;
+    color: var(--danger);
+}
+
 .empty-state {
     padding: 40px;
     text-align: center;

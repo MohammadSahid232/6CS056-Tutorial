@@ -2,6 +2,9 @@
 
 namespace App\Providers;
 
+use App\Models\Task;
+use App\Models\User;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -19,6 +22,14 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        // Admins can view all tasks across users
+        Gate::define('view-all-tasks', function (User $user): bool {
+            return $user->isAdmin();
+        });
+
+        // Only task owner or admin can manage tasks
+        Gate::define('manage-task', function (User $user, Task $task): bool {
+            return $user->isAdmin() || $user->id === $task->user_id;
+        });
     }
 }
